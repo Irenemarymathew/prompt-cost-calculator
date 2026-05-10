@@ -15,8 +15,6 @@ venv/
 env/
 
 # Generated / runtime files
-calculations.json
-generated_app.py
 mcp_agent_logs.txt
 *.log
 *.txt

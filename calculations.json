@@ -1,0 +1,189 @@
+{
+  "calculations": [
+    {
+      "id": "calc_1778026714595",
+      "timestamp": "2026-05-06T05:48:34.595199",
+      "prompt_hash": "p_2003564221",
+      "prompt_preview": "For the prompt \"Explain supervised vs unsupervised learning\", fetch live pricing",
+      "input_tokens": 10,
+      "output_tokens": 7,
+      "total_tokens": 17,
+      "cheapest_model": "gpt-4o-mini",
+      "cheapest_total_cost": 5.7e-06,
+      "results": [
+        {
+          "model": "gpt-4o-mini",
+          "provider": "Openai",
+          "input_per_1m": 0.15,
+          "output_per_1m": 0.6,
+          "context_window": 128000,
+          "input_cost": 1.5e-06,
+          "output_cost": 4.2e-06,
+          "total_cost": 5.7e-06,
+          "exceeds_context": false
+        },
+        {
+          "model": "claude-3-5-haiku",
+          "provider": "Anthropic",
+          "input_per_1m": 0.8,
+          "output_per_1m": 4,
+          "context_window": 200000,
+          "input_cost": 8e-06,
+          "output_cost": 2.8e-05,
+          "total_cost": 3.6e-05,
+          "exceeds_context": false
+        },
+        {
+          "model": "gpt-4o",
+          "provider": "Openai",
+          "input_per_1m": 2.5,
+          "output_per_1m": 10,
+          "context_window": 128000,
+          "input_cost": 2.5e-05,
+          "output_cost": 7e-05,
+          "total_cost": 9.5e-05,
+          "exceeds_context": false
+        }
+      ]
+    },
+    {
+      "id": "calc_1778256587333",
+      "timestamp": "2026-05-08T21:39:47.333077",
+      "prompt_hash": "p_1226796392",
+      "prompt_preview": "For the prompt \"Idea behind attention mechanism\", fetch live pricing from the in",
+      "input_tokens": 7,
+      "output_tokens": 5,
+      "total_tokens": 12,
+      "cheapest_model": "gpt-4o-mini",
+      "cheapest_total_cost": 4.05e-06,
+      "results": [
+        {
+          "model": "gpt-4o-mini",
+          "provider": "Openai",
+          "input_per_1m": 0.15,
+          "output_per_1m": 0.6,
+          "context_window": 128000,
+          "input_cost": 1.05e-06,
+          "output_cost": 3e-06,
+          "total_cost": 4.05e-06,
+          "exceeds_context": false
+        },
+        {
+          "model": "claude-3-5-haiku",
+          "provider": "Anthropic",
+          "input_per_1m": 0.8,
+          "output_per_1m": 4,
+          "context_window": 200000,
+          "input_cost": 5.6e-06,
+          "output_cost": 2e-05,
+          "total_cost": 2.56e-05,
+          "exceeds_context": false
+        },
+        {
+          "model": "gpt-4o",
+          "provider": "Openai",
+          "input_per_1m": 2.5,
+          "output_per_1m": 10,
+          "context_window": 128000,
+          "input_cost": 1.75e-05,
+          "output_cost": 5e-05,
+          "total_cost": 6.75e-05,
+          "exceeds_context": false
+        }
+      ]
+    },
+    {
+      "id": "calc_1778257911109",
+      "timestamp": "2026-05-08T22:01:51.109024",
+      "prompt_hash": "p_150068293",
+      "prompt_preview": "For the prompt \"Explain the encoder-decoder transformer architecture\", fetch liv",
+      "input_tokens": 13,
+      "output_tokens": 9,
+      "total_tokens": 22,
+      "cheapest_model": "gpt-4o-mini",
+      "cheapest_total_cost": 7.35e-06,
+      "results": [
+        {
+          "model": "gpt-4o-mini",
+          "provider": "Openai",
+          "input_per_1m": 0.15,
+          "output_per_1m": 0.6,
+          "context_window": 128000,
+          "input_cost": 1.95e-06,
+          "output_cost": 5.4e-06,
+          "total_cost": 7.35e-06,
+          "exceeds_context": false
+        },
+        {
+          "model": "claude-4-5-haiku",
+          "provider": "Anthropic",
+          "input_per_1m": 1,
+          "output_per_1m": 5,
+          "context_window": 200000,
+          "input_cost": 1.3e-05,
+          "output_cost": 4.5e-05,
+          "total_cost": 5.8e-05,
+          "exceeds_context": false
+        },
+        {
+          "model": "gpt-4o",
+          "provider": "Openai",
+          "input_per_1m": 2.5,
+          "output_per_1m": 10,
+          "context_window": 128000,
+          "input_cost": 3.25e-05,
+          "output_cost": 9e-05,
+          "total_cost": 0.0001225,
+          "exceeds_context": false
+        }
+      ]
+    },
+    {
+      "id": "calc_1778296483785",
+      "timestamp": "2026-05-09T08:44:43.785859",
+      "prompt_hash": "p_522282677",
+      "prompt_preview": "For the prompt \"Explain the encoder-decoder transformer architecture and what ar",
+      "input_tokens": 28,
+      "output_tokens": 21,
+      "total_tokens": 49,
+      "cheapest_model": "gpt-4o-mini",
+      "cheapest_total_cost": 1.68e-05,
+      "results": [
+        {
+          "model": "gpt-4o-mini",
+          "provider": "Openai",
+          "input_per_1m": 0.15,
+          "output_per_1m": 0.6,
+          "context_window": 128000,
+          "input_cost": 4.2e-06,
+          "output_cost": 1.26e-05,
+          "total_cost": 1.68e-05,
+          "exceeds_context": false
+        },
+        {
+          "model": "claude-4-5-haiku",
+          "provider": "Anthropic",
+          "input_per_1m": 1,
+          "output_per_1m": 5,
+          "context_window": 200000,
+          "input_cost": 2.8e-05,
+          "output_cost": 0.000105,
+          "total_cost": 0.000133,
+          "exceeds_context": false
+        },
+        {
+          "model": "gpt-4o",
+          "provider": "Openai",
+          "input_per_1m": 2.5,
+          "output_per_1m": 10,
+          "context_window": 128000,
+          "input_cost": 7e-05,
+          "output_cost": 0.00021,
+          "total_cost": 0.00028,
+          "exceeds_context": false
+        }
+      ]
+    }
+  ],
+  "last_updated": "2026-05-09T08:44:43.785923"
+}
