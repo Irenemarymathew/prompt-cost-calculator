@@ -28,8 +28,8 @@ prefab serve generated_app.py --reload  ← watches the file, hot-reloads
 
 ## Demo Prompt (forces all 3 tools)
 
-> "Fetch the latest AI model pricing, calculate the cost of a 500-token input
-> + 300-token output across all models, save to history, show me the dashboard."
+> "For the prompt "Explain the working behind transformer architecture", compute the cost across different available
+>  models, save the results to a local file and show the dashboard." 
 
 ## Setup & Run
 
