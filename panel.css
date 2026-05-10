@@ -1,0 +1,125 @@
+#lra-panel {
+  all: initial;
+  position: fixed;
+  top: 0; right: -440px;
+  width: 420px; height: 100vh;
+  background: #0d1117;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.6);
+  z-index: 2147483647;
+  display: flex; flex-direction: column;
+  font-family: -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px; color: #e6edf3;
+  transition: right 0.3s cubic-bezier(0.16,1,0.3,1);
+  overflow: hidden;
+}
+#lra-panel.lra-visible { right: 0; }
+
+.lra-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(16,185,129,0.08));
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0;
+}
+.lra-header-left { display: flex; align-items: center; gap: 10px; }
+.lra-logo { font-size: 22px; }
+.lra-title { font-size: 14px; font-weight: 700; color: #f0f6fc; }
+.lra-subtitle { font-size: 10px; color: #6e7681; margin-top: 1px; }
+.lra-icon-btn {
+  all: unset; width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: #8b949e; cursor: pointer; font-size: 14px;
+  transition: background 0.15s;
+}
+.lra-icon-btn:hover { background: rgba(255,255,255,0.08); color: #f0f6fc; }
+.lra-body {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  scrollbar-width: thin; scrollbar-color: rgba(34,197,94,0.3) transparent;
+}
+.lra-textarea {
+  width: 100%; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+  padding: 10px 12px; color: #e6edf3; font-family: inherit;
+  font-size: 12px; resize: vertical; outline: none; min-height: 56px;
+  transition: border-color 0.2s;
+}
+.lra-textarea:focus { border-color: rgba(34,197,94,0.5); }
+.lra-textarea::placeholder { color: #484f58; }
+.lra-btn-row { display: flex; gap: 8px; }
+.lra-btn {
+  padding: 8px 14px; border-radius: 7px; font-family: inherit;
+  font-size: 12px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s;
+}
+.lra-btn-primary { background: #22c55e; color: #000; flex: 1; }
+.lra-btn-primary:hover { background: #4ade80; }
+.lra-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.lra-btn-ghost {
+  background: rgba(255,255,255,0.05); color: #8b949e;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.lra-btn-ghost:hover { background: rgba(255,255,255,0.09); color: #e6edf3; }
+.lra-btn-sm { padding: 4px 10px; font-size: 11px; }
+.lra-hint { font-size: 10px; color: #484f58; }
+.lra-dashboard-link {
+  width: 100%; padding: 10px; background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3); border-radius: 7px;
+  color: #22c55e; font-family: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+}
+.lra-dashboard-link:hover { background: rgba(34,197,94,0.2); }
+.lra-chain-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; font-weight: 600; color: #8b949e;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.lra-chain-sub { font-size: 10px; color: #484f58; text-transform: none; }
+.lra-chain {
+  display: flex; flex-direction: column; gap: 8px;
+  max-height: 50vh; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(34,197,94,0.2) transparent;
+}
+.lra-step {
+  display: flex; gap: 10px; padding: 10px 12px;
+  border-radius: 8px; border: 1px solid transparent;
+  font-size: 12px; line-height: 1.5;
+  animation: lra-fade 0.25s ease;
+}
+@keyframes lra-fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.lra-step-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.lra-step-body { flex: 1; min-width: 0; }
+.lra-step-title { font-weight: 600; color: #f0f6fc; margin-bottom: 4px; font-size: 12px; }
+.lra-step-content { color: #8b949e; line-height: 1.55; }
+.lra-step-reasoning { color: #6e7681; font-style: italic; margin-bottom: 6px; font-size: 11px; }
+.lra-step-code {
+  font-family: monospace; font-size: 10px; color: #79c0ff;
+  background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 5px; padding: 6px 8px; white-space: pre-wrap;
+  word-break: break-all; max-height: 120px; overflow-y: auto;
+}
+.lra-tool-name { color: #7ee787; font-weight: 700; }
+.lra-step-start       { background: rgba(34,197,94,0.06);  border-color: rgba(34,197,94,0.15); }
+.lra-step-thinking    { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.06); }
+.lra-step-llm         { background: rgba(137,87,229,0.06); border-color: rgba(137,87,229,0.12); }
+.lra-step-tool-call   { background: rgba(210,153,34,0.06); border-color: rgba(210,153,34,0.15); }
+.lra-step-tool-result { background: rgba(34,197,94,0.05);  border-color: rgba(34,197,94,0.12); }
+.lra-step-prefab      { background: rgba(56,139,253,0.08); border-color: rgba(56,139,253,0.2); }
+.lra-step-final       { background: rgba(34,197,94,0.08);  border-color: rgba(34,197,94,0.2); }
+.lra-step-error       { background: rgba(248,81,73,0.08);  border-color: rgba(248,81,73,0.2); }
+@keyframes lra-rotate { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.lra-spin { display:inline-block; animation: lra-rotate 1s linear infinite; }
+.lra-logs-section { display: flex; flex-direction: column; gap: 8px; }
+.lra-logs-header { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: #8b949e; }
+.lra-logs-box {
+  width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 10px 12px; color: #8b949e;
+  font-family: monospace; font-size: 10px; height: 160px; resize: vertical; outline: none;
+}
+.lra-toast {
+  position: fixed; bottom: 80px; right: 440px;
+  background: #22c55e; color: #000; padding: 8px 16px;
+  border-radius: 20px; font-size: 12px; font-weight: 600;
+  z-index: 2147483647; animation: lra-fade 0.2s ease;
+}

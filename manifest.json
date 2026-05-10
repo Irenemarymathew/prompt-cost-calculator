@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "AI Model Pricing Agent",
+  "version": "1.0.0",
+  "description": "EAG v3 Assignment 4 — AI pricing via MCP + Prefab dashboard",
+  "permissions": ["storage", "activeTab", "tabs", "scripting"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "css": ["panel.css"]
+  }],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "48": "icons/icon48.png" }
+  }
+}

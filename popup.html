@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>AI Model Pricing Agent</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 320px; background: #0d1117; color: #e6edf3; font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 13px; }
+    .header { padding: 16px 18px; background: linear-gradient(135deg, rgba(88,166,255,0.15), rgba(56,139,253,0.1)); border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; gap: 10px; }
+    .logo { font-size: 24px; }
+    .header h1 { font-size: 14px; font-weight: 700; color: #f0f6fc; }
+    .header p  { font-size: 11px; color: #6e7681; margin-top: 2px; }
+    .body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .field label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6e7681; margin-bottom: 6px; }
+    .field input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; padding: 8px 12px; color: #e6edf3; font-size: 12px; outline: none; font-family: monospace; transition: border-color 0.2s; }
+    .field input:focus { border-color: rgba(88,166,255,0.5); }
+    .field input::placeholder { color: #484f58; }
+    .field .hint { font-size: 10px; color: #484f58; margin-top: 4px; }
+    .field .hint a { color: #58a6ff; text-decoration: none; }
+    .save-btn { width: 100%; padding: 10px; background: #58a6ff; color: #000; border: none; border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .save-btn:hover { background: #79c0ff; }
+    .status { text-align: center; font-size: 11px; padding: 6px; border-radius: 6px; display: none; }
+    .status.success { background: rgba(88,166,255,0.12); color: #58a6ff; display: block; }
+    .status.error   { background: rgba(248,81,73,0.12);  color: #f85149; display: block; }
+    .divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); }
+    .how-to { display: flex; flex-direction: column; gap: 6px; }
+    .how-to-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6e7681; }
+    .step { display: flex; gap: 8px; font-size: 11px; color: #8b949e; line-height: 1.5; }
+    .step-num { width: 16px; height: 16px; background: rgba(88,166,255,0.15); border: 1px solid rgba(88,166,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #58a6ff; flex-shrink: 0; margin-top: 1px; }
+    .open-btn { width: 100%; padding: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; color: #8b949e; font-size: 11px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .open-btn:hover { background: rgba(255,255,255,0.08); color: #e6edf3; }
+    .prefab-btn { width: 100%; padding: 8px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); border-radius: 7px; color: #58a6ff; font-size: 11px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .prefab-btn:hover { background: rgba(88,166,255,0.15); }
+    .footer { padding: 10px 18px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+    .footer-text { font-size: 10px; color: #484f58; }
+    .model-chip { font-size: 10px; font-weight: 600; padding: 2px 8px; background: rgba(88,166,255,0.1); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">💰</div>
+    <div>
+      <h1>AI Model Pricing Agent</h1>
+      <p>MCP + Prefab · EAG v3 Assignment 4</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="field">
+      <label>🔑 Gemini API Key (required)</label>
+      <input type="password" id="geminiKey" placeholder="AIza..."/>
+      <div class="hint">Free at <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com</a></div>
+    </div>
+    <button class="save-btn" id="saveBtn">Save Settings</button>
+    <div class="status" id="status"></div>
+    <hr class="divider"/>
+    <div class="how-to">
+      <div class="how-to-title">How to Use</div>
+      <div class="step"><span class="step-num">1</span><span>Start bridge: <strong>python bridge.py</strong></span></div>
+      <div class="step"><span class="step-num">2</span><span>Start Prefab: <strong>prefab serve generated_app.py --reload</strong></span></div>
+      <div class="step"><span class="step-num">3</span><span>Open the panel and type a pricing query</span></div>
+      <div class="step"><span class="step-num">4</span><span>Agent calls 3 tools and updates the Prefab dashboard</span></div>
+    </div>
+    <button class="open-btn" id="openPanel">💰 Open Pricing Panel</button>
+    <button class="prefab-btn" id="openDashboard">🎨 Open Prefab Dashboard</button>
+  </div>
+  <div class="footer">
+    <span class="footer-text">fetch · save · prefab</span>
+    <span class="model-chip">gemini-2.5-flash</span>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
